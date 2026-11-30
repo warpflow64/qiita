@@ -7,8 +7,8 @@ tags:
   - IWNOC
   - イベント運営
 private: true
-updated_at: ''
-id: null
+updated_at: '2026-11-30T17:45:43+09:00'
+id: 948a75e7d6904a8f9b34
 organization_url_name: null
 slide: false
 ignorePublish: false
