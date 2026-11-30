@@ -56,7 +56,7 @@ CloudNative Days、Platform Engineering Kaigi、SRE Kaigiという3大イベン�
 void さんたちが機材を東京から運びこんでくださり本格的に名古屋でのHSが始まりました。
 そして論理班として現在の進捗と作業内容を確認するべく一旦全ての機器の火入れを行いコンフィグ確認を行ったのですが
 (スイッチ群とパケットを運ぶおふだ)
-![スイッチタワーあべのハルカス？？](https://raw.githubusercontent.com/warpflow64/qiita/main/img/PXL_20260510_091227569.jpg)
+![スイッチタワーあべのハルカス？？](https://raw.githubusercontent.com/warpflow64/qiita/main/img/cloudnative-kaigi-2026/PXL_20260510_091227569.jpg)
 ほとんど全ての機器の設定が終わってるじゃないですか！？
 担当の機材はもとよりほぼほぼのコンフィグ投下作業が終了しており残ってる台数を数える方が早いレベルでした。
 そして自分は`eps-sw02`というコアスイッチの設定を投下する仕事を見つけてやり始めました。
@@ -85,7 +85,7 @@ void さんたちが機材を東京から運びこんでくださり本格的に
 上流の`eps-sw01`とはLANケーブルで 10Gbps で接続されていましたが、これの LAN ケーブル長が 100m を超えているのでリンクダウンしていて
 それが原因で通信がうまく流れていないという説です。
 そしてそれを検証するべく`Gig0/1`のポートに接続し直接 1Gbps を収容する構成に変更しました。
-![hall-sw01](https://raw.githubusercontent.com/warpflow64/qiita/main/img/PXL_20260513_071537338.jpg)
+![hall-sw01](https://raw.githubusercontent.com/warpflow64/qiita/main/img/cloudnative-kaigi-2026/PXL_20260513_071537338.jpg)
 すると`mtu`系のエラーも消え、通信も正常に流れ始めました。
 そして更なる検証を進めるべく`Ten0/2`に接続するなどポート不調の可能性も疑いましたが、どれもダメで結局LANケーブル長とモジュールの問題だと結論づけました。
 そして会議の時間となり一旦 NOC 部屋に帰りました。
@@ -124,7 +124,7 @@ NOC 部屋から Deadman を監視しているとまじで通信が到達しな�
 そこで会場に元々あったLANコンセントを使わずに新規で引き直すことに変更、結構な長さのケーブルを担いで eps-sw02 から配下のスイッチまでのLANケーブルを引き直しました。
 そんなこんなでありとあらゆる可能性を模索して L3 ~ L0 まで見直しました。
 (頑張った痕跡)
-![slack-ganbatta](https://raw.githubusercontent.com/warpflow64/qiita/main/img/SST_20260608_145242.png)
+![slack-ganbatta](https://raw.githubusercontent.com/warpflow64/qiita/main/img/cloudnative-kaigi-2026/SST_20260608_145242.png)
 そのあとも`eps-sw02`の配下のスイッチが不通になるレベルのやばいトラブルはありましたがなんとかやってきたのですが。。。
 
 ### 学び: STP 入れんなマジ
@@ -144,7 +144,7 @@ SSH で"勝手に"変更してたのですがコマンドを打った瞬間に S
 なんとここで自分は大阪に帰らないといけませんでした。
 ガチでここで明日の1限に出ないと不受になるっと思い泣く泣く大阪に帰りました。
 (ガチで悲しい帰宅)
-![i_will_be_back](https://raw.githubusercontent.com/warpflow64/qiita/main/img/SST_20260608_160154.png)
+![i_will_be_back](https://raw.githubusercontent.com/warpflow64/qiita/main/img/cloudnative-kaigi-2026/SST_20260608_160154.png)
 (ちなみにこの日の夜はみんなで飲み会があったらしいです、行きたかった。。。)
 
 # 5/15: 本番2日目！！！！
@@ -153,7 +153,7 @@ SSH で"勝手に"変更してたのですがコマンドを打った瞬間に S
 ほぼ出席をするためだけに大学に行ったようなものでした。
 そして授業が終わり、名古屋に行くぞ！っとなり
 (先輩たちが優しく迎え入れてくれた)
-![i_am_here](https://raw.githubusercontent.com/warpflow64/qiita/main/img/SST_20260608_175229.png)
+![i_am_here](https://raw.githubusercontent.com/warpflow64/qiita/main/img/cloudnative-kaigi-2026/SST_20260608_175229.png)
 ということで途中参戦しました。
 
 ### ほぼ終わってた
