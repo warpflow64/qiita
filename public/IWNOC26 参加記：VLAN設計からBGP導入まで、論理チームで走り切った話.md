@@ -1,10 +1,10 @@
 ---
-title: IWNOC 2026 参加記：VLAN設計からBGP導入まで、論理チームで走り切った話
+title: IWNOC26 参加記：VLAN設計からBGP導入まで、論理チームで走り切った話
 tags:
   - Network
   - noc
   - BGP
-  - IWNOC
+  - IWNOC26
   - イベント運営
 private: true
 updated_at: '2026-12-01T19:07:36+09:00'
@@ -18,12 +18,12 @@ agreed_posting_campaign_term: false
 
 # はじめに
 
-先日、Internet Week 2026 の会場ネットワークを構築・運用する **IWNOC 2026** に、L2/L3・Backbone（論理）チームとして参加してきました！
+先日、Internet Week 2026 の会場ネットワークを構築・運用する **IWNOC26** に、L2/L3・Backbone（論理）チームとして参加してきました！
 現地参加された皆さん、運営・NOC チームの皆さん、本当にお疲れ様でした！
 
 半年ほど前に人生初めての大規模 NOC として参加した [クラウドネイティブ会議のNOCでやらかしたけど勉強になった話(論理チーム)](https://qiita.com/items/6c6bfc3269a337cb8840) では、HotStage（HS）に合流した時点でほぼ設定が終わっていた状態からの参戦で、現場でいろいろやらかしつつもめちゃくちゃ勉強させてもらいました。
 
-そこから直近では [DN42に初めて登録してAS4242421679を運用してみた](https://qiita.com/items/af6dc6bda86bb0bcda9a) のように個人でも BGP 周りを触るようになり、今回の IWNOC 2026 では **事前設計から HotStage、会場設営、本番運用、撤収まで全工程にフル参加** しました。
+そこから直近では [DN42に初めて登録してAS4242421679を運用してみた](https://qiita.com/items/af6dc6bda86bb0bcda9a) のように個人でも BGP 周りを触るようになり、今回の IWNOC26 では **事前設計から HotStage、会場設営、本番運用、撤収まで全工程にフル参加** しました。
 
 結果として本番は大きなトラブルもなく安定稼働で走り切ることができ、「前回の NOC からちゃんと成長できてるな！」と実感できた最高の経験だったので、実際の構成図や写真も交えながら振り返りと次回への課題をまとめておこうと思います。
 
@@ -47,7 +47,7 @@ agreed_posting_campaign_term: false
 - **11/13 – 11/14**: HotStage（Build Test）
 - **11/20**: 4th NOC MTG
 - **11/24**: 会場設営日（Day 0）
-- **11/25 – 11/27**: Internet Week 2026 本番（11/26 に Annex で IWNOC BoF 開催）
+- **11/25 – 11/27**: Internet Week 2026 本番（11/26 に Annex で IWNOC26 BoF 開催）
 
 論理チーム（L2/L3・BB）として自分が主に手を動かしたのは以下の領域です。
 
@@ -59,9 +59,9 @@ agreed_posting_campaign_term: false
 
 # ネットワーク構成の概要
 
-今年の IWNOC 2026 では、JPNIC よりイベント用番号資源の一時割り当て（`AS17674`、`202.13.71.0/24`、`2001:d90::/32`）を受け、トランジット（JPNIC / HomeNOC）および IX（JCIX / ENTERNET IX）へ対外接続する構成を組みました。
+今年の IWNOC26 では、JPNIC よりイベント用番号資源の一時割り当て（`AS17674`、`202.13.71.0/24`、`2001:d90::/32`）を受け、トランジット（JPNIC / HomeNOC）および IX（JCIX / ENTERNET IX）へ対外接続する構成を組みました。
 
-![ネットワーク構成（概要）](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/topology-overview.png)
+![ネットワーク構成（概要）](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/topology-overview.png)
 
 主な機器構成は以下の通りです。
 
@@ -74,7 +74,7 @@ agreed_posting_campaign_term: false
 
 全体構成図（11/25 本番初日版）がこちらです。3F EPS を中心に、Annex / Hall / Foyer / NOC / 2nd の各スイッチへ展開し、NOC ブース側に Proxmox 3 ノード（DNS Unbound / DHCP Kea / RPKI Cache Routinator / syslog 等）や Zabbix アプライアンス、SEIKO タイムサーバ（TS-2560）を収容しています。
 
-![IWNOC 2026 全体構成図（11/25版）](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/topology-20261125.png)
+![IWNOC26 全体構成図（11/25版）](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/topology-20261125.png)
 
 また、今年の会場ネットワークでは以下の技術的な取り組みも行われました。
 
@@ -121,11 +121,11 @@ agreed_posting_campaign_term: false
 そして迎えた 11/13–14 の HotStage！
 届いた Arista CCS-710P-16P などの機材を開梱・受け入れ検査しながら、一気に組み上げていきました。
 
-![HotStageで開梱した Arista CCS-710P-16P](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/hs-arista-switch.jpg)
+![HotStageで開梱した Arista CCS-710P-16P](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/hs-arista-switch.jpg)
 
 ちなみに HS 1 日目（11/13）時点の VLAN 構成図がこちらです。まだローミング用の VLAN 40 が点線になっていたり、`eps-rt-02`（VyOS）との接続も VLAN 10 / 20 / 30 / 40 ベースで試行錯誤していた様子が見て取れます。
 
-![HS 1日目（11/13）時点の VLAN 構成図](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/vlan-20261113.png)
+![HS 1日目（11/13）時点の VLAN 構成図](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/vlan-20261113.png)
 
 このように HS ギリギリまで設計を詰め切れていない部分が残っていたのですが、ここで大きな意思決定をしました。
 それが、**「ギリギリになって BGP を使った動的ルーティングでアドレス・経路を管理する」** という方針への収束です。
@@ -165,7 +165,7 @@ HS ではそのまま機材の火入れを行い、BGP の経路交換・L2 の 
 KFC Hall / Annex / 2nd の各フロアや 3F EPS 室へ機材を搬入し、L1 チーム・AP チームと連携しながら配線・養生・疎通確認を進めていきました。
 HS では JPNIC や HomeNOC などのトランジットとの peer が上がらず実はインターネットには出られていないという状況だったのですが、無事に Day 0 でインターネットとの疎通まで取れました！
 
-![Day0 会場でのケーブル配線・養生作業](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/day0-cabling.jpg)
+![Day0 会場でのケーブル配線・養生作業](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/day0-cabling.jpg)
 
 前回は「自分が設計していない構成」に対して現場でトラブル対応をしていたので、何か起きるたびに構成を追い直すのに~~必死でした~~お祭り状態でした。
 今回は **自分の手で設計して HS で検証までやり切った構成** だったので、「どの VLAN がどこを通って、BGP でどの経路が流れているか」が頭に入っている状態で現場に立てたのが全然違いました。
@@ -179,24 +179,24 @@ HS では JPNIC や HomeNOC などのトランジットとの peer が上がら�
 そして迎えた 11/25 – 11/27 の本番 3 日間！
 NOC 部屋には Zabbix Enterprise Appliance、SEIKO タイムサーバ（TS-2560）、スイッチ群、そして正常稼働を緑色に光らせて見守る警子ちゃんなどがずらっと並びました。
 
-![NOC部屋の機材群（Zabbix・SEIKO TS-2560・スイッチ・警子ちゃん）](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/noc-equipment.jpg)
+![NOC部屋の機材群（Zabbix・SEIKO TS-2560・スイッチ・警子ちゃん）](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/noc-equipment.jpg)
 
 初日（11/25）だけでも **最大下り 170 Mbps（合計 347.8 GB）、最大上り 50 Mbps（合計 79.4 GB）** のトラフィックが流れ、Wi-Fi 最大同時接続台数は 399 クライアントを記録しました。
 
-![初日（11/25）の下りトラフィック推移](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/traffic-down.png)
+![初日（11/25）の下りトラフィック推移](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/traffic-down.png)
 
-![初日（11/25）の上りトラフィック推移](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/traffic-up.png)
+![初日（11/25）の上りトラフィック推移](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/traffic-up.png)
 
 監視画面もめちゃくちゃカッコよくて、Zabbix のダッシュボードでは全機器がオールグリーン（応答 0.12ms〜0.48ms）、さらに NetBox / Zabbix 連携の **shumoku** で 3F EPS から各フロアのスイッチ・AP までのライブトポロジが一目で可視化されていました。
 
-![Zabbix 統合監視ダッシュボード（全機器オールグリーン）](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/zabbix-dashboard.png)
+![Zabbix 統合監視ダッシュボード（全機器オールグリーン）](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/zabbix-dashboard.png)
 
-![shumoku による会場ネットワークのライブトポロジ可視化](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/shumoku-topology.png)
+![shumoku による会場ネットワークのライブトポロジ可視化](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc26/shumoku-topology.png)
 
 前回は本番 1 日目から通信不安定やら自分の STP やらかしやらで冷や汗をかきまくりでしたが……
-今回の IWNOC 2026 はなんと、**大きなトラブルもなく安定稼働で走り切ることができました！！**
+今回の IWNOC26 はなんと、**大きなトラブルもなく安定稼働で走り切ることができました！！**
 
-11/26 には Annex で IWNOC BoF も開催され、会場ネットワークの裏側や IPv6-Mostly・不正 RA 対策・RPKI / ASPA の取り組みなどを参加者の皆さんと共有する場もありました。
+11/26 には Annex で IWNOC26 BoF も開催され、会場ネットワークの裏側や IPv6-Mostly・不正 RA 対策・RPKI / ASPA の取り組みなどを参加者の皆さんと共有する場もありました。
 
 「大きな障害を出さずに、参加者の皆さんが当たり前にネットワークを使える状態を維持し続けられた」というのは、NOC として何よりの成果です。
 前回は「やらかして学ぶ」フェーズだったのが、今回は「ちゃんと設計・検証して安定稼働させる」フェーズを経験できたのが本当に嬉しかったです。
@@ -205,7 +205,7 @@ NOC 部屋には Zabbix Enterprise Appliance、SEIKO タイムサーバ（TS-256
 
 # 撤収・振り返り：前回 NOC からの成長と、次回の課題
 
-本番終了後はみんなで撤収作業を完了し、IWNOC 2026 の全工程を完走しました！
+本番終了後はみんなで撤収作業を完了し、IWNOC26 の全工程を完走しました！
 
 最後に、今回の参加を通して感じた **成長ポイント** と **次回に向けた課題** を整理しておきます。
 
@@ -235,7 +235,7 @@ NOC 部屋には Zabbix Enterprise Appliance、SEIKO タイムサーバ（TS-256
 
 # おわりに
 
-前回のクラウドネイティブ会議 NOC から約半年、IWNOC 2026 に論理チームとしてフル参加できたことで、自分の中で大きなステップアップを実感できました。
+前回のクラウドネイティブ会議 NOC から約半年、IWNOC26 に論理チームとしてフル参加できたことで、自分の中で大きなステップアップを実感できました。
 
 設計が固まらなくて頭を抱えた時間も含めて、ゼロからネットワークを作り上げて本番を安定稼働させられた達成感は格別です。
 改めて、一緒に戦ってくれた NOC チームの皆さん、運営・関係者の皆さん、本当にありがとうございました！
