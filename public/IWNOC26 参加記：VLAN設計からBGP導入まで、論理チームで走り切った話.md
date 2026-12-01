@@ -7,7 +7,7 @@ tags:
   - IWNOC26
   - イベント運営
 private: true
-updated_at: '2026-12-01T19:07:36+09:00'
+updated_at: '2026-12-02T02:35:14+09:00'
 id: 948a75e7d6904a8f9b34
 organization_url_name: null
 slide: false
