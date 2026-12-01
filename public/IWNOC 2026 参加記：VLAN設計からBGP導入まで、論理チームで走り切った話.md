@@ -7,7 +7,7 @@ tags:
   - IWNOC
   - イベント運営
 private: true
-updated_at: '2026-11-30T17:45:43+09:00'
+updated_at: "2026-11-30T17:45:43+09:00"
 id: 948a75e7d6904a8f9b34
 organization_url_name: null
 slide: false
@@ -29,9 +29,11 @@ agreed_posting_campaign_term: false
 
 ## 謝辞
 
-今回の参加にあたって機材や回線・環境をご提供くださった技術スポンサーの皆さま、支援してくださった運営の皆さま、そして設計から撤収まで一緒に走り抜いてくれた NOC チームの先輩方・メンバーの皆さん、本当にありがとうございました！
+> 本イベントには、[一般社団法人日本ネットワークインフォメーションセンター（JPNIC）](https://www.nic.ad.jp/) の学生支援を受けて参加しました。
 
-<!-- TODO: 学生支援や個別のスポンサー名などを明記する場合はここに追記してください -->
+学生の身として現地参加できる環境をご支援いただいた **JPNIC** の皆さま、そして会場ネットワークのトランジットをご提供くださった **HomeNOC（AS59105）** および **JPNIC（AS2515）** の皆さま、本当にありがとうございました！
+
+そのほか機材・IX 接続・環境をご提供くださった技術スポンサーの皆さま、運営の皆さま、そして設計から撤収まで一緒に走り抜いてくれた NOC チームの先輩方・メンバーの皆さんにも心から感謝します！
 
 ---
 
@@ -40,7 +42,6 @@ agreed_posting_campaign_term: false
 会場は両国の KFC Hall / Annex / 2nd で、NOC としての全体スケジュールはこんな感じでした。
 
 - **9/18**: 1st NOC MTG
-- **9/25**: 会場下見（Hall / Annex / 2nd）
 - **10/16**: 2nd NOC MTG
 - **11/06**: 3rd NOC MTG
 - **11/13 – 11/14**: HotStage（Build Test）
@@ -71,15 +72,17 @@ agreed_posting_campaign_term: false
 - **ENTERNET IX 中継 (`eps-rt-03`)**: VyOS（NURO 回線上の WireGuard 経由）
 - **Wi-Fi 7 AP**: Arista C-460（全台 Wi-Fi 7 対応）
 
-全体構成図（11/25 本番初日版）がこちらです。3F EPS を中心に、Annex / Hall / Foyer / NOC / 2nd の各スイッチへ展開し、NOC ブース側に Proxmox VE 3 ノード（DNS Unbound / DHCP Kea / RPKI Cache Routinator / syslog 等）や Zabbix アプライアンス、SEIKO タイムサーバ（TS-2560）を収容しています。
+全体構成図（11/25 本番初日版）がこちらです。3F EPS を中心に、Annex / Hall / Foyer / NOC / 2nd の各スイッチへ展開し、NOC ブース側に Proxmox 3 ノード（DNS Unbound / DHCP Kea / RPKI Cache Routinator / syslog 等）や Zabbix アプライアンス、SEIKO タイムサーバ（TS-2560）を収容しています。
 
 ![IWNOC 2026 全体構成図（11/25版）](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/topology-20261125.png)
 
 また、今年の会場ネットワークでは以下の技術的な取り組みも行われました。
 
-- **IPv6-Mostly をメインゲスト回線として提供**：DHCP IPv6-Only Preferred Option と RA による PREF64（`64:ff9b::/96`）通知を採用（DNS64 は不使用）。11/26 時点で接続端末の約 65%（250 / 384 台）が IPv6 のみで動作！
+- **IPv6-Mostly をメインゲスト回線として提供**：DHCP IPv6-Only Preferred Option と RA による PREF64（`64:ff9b::/96`）通知を採用（DNS64 は不使用！！）。11/26 時点で接続端末の約 65%（250 / 384 台）が IPv6 のみで動作！
 - **不正 RA・偽 DHCP 対策**：L2 スイッチ側の **IP Address Locking** と AP 側の **L2TIF**（有線側にトラフィックを流して端末間通信を禁止）を併用。会期中（11/26 13:50 時点）には実際に **不正 RA 280 件・不正ルータリダイレクト 269 件** を検知・防御していました。
 - **実験ネットワークと経路検証**：RPKI ROV をかけず Invalid 経路を体験できる `iw2026_ROV_Invalid` や、NAT64 すらない純粋な `iw2026_IPv6Only` の提供に加え、ASPA を用いた経路検証（ASPV）の観測も実施しました。
+
+不正 RA がここまで出るって相当治安が悪いネットワークですよねww
 
 ---
 
@@ -95,13 +98,21 @@ agreed_posting_campaign_term: false
   - IPv6 セグメント：`2001:d90:<VLAN ID>::/64`
   - GW は `.1` / `::1`、ルータのホスト部は VLAN ID に揃える
 - **用途別の VLAN 分割**
-  - `VLAN 10`（Global IP）、`VLAN 15`（NURO）、`VLAN 20`（MGMT）、`VLAN 30`（メインゲスト：IPv6-Mostly / OpenRoaming・eduroam・cityroam も最終的にここへ統合）、`VLAN 50`（RPKI-Invalid）、`VLAN 60`（v6-only）、`VLAN 100`（ルータ間 BGP 用 Transit）、`VLAN 110`（Server）、`VLAN 300〜330`（対外接続系：JCIX / ENTERNET IX / JPNIC / HomeNOC）、`VLAN 999`（未使用 Native）
+  - `VLAN 10`（Global IP）
+  - `VLAN 15`（NURO）
+  - `VLAN 20`（MGMT）
+  - `VLAN 30`（メインゲスト：IPv6-Mostly / OpenRoaming・eduroam・cityroam）
+  - `VLAN 50`（RPKI-Invalid）
+  - `VLAN 60`（v6-only）
+  - `VLAN 100`（ルータ間 BGP 用 Transit）
+  - `VLAN 110`（Server）
 - **L2 ポート設計・セキュリティ**
   - スイッチ間は全 VLAN を Trunk で渡し、未使用ポートはすべてシャットダウン
   - AP 接続ポートは MGMT（VLAN 20）を Native、ゲスト・実験系 VLAN を Tagged で収容
   - ゲスト系 VLAN から MGMT / Server へのアクセス制御（ACL）やエッジスイッチでの Address Locking 適用
 
 ただ、実際にゼロから設計してみると想像以上に難しく、複数人の設計案の統合や Server チーム・AP チームとの要件すり合わせを進めていく中で、**VLAN 設計などをかなり頑張って詰めていたものの、HS ギリギリまで設計がなかなか固まりきらない** という状態になってしまいました。
+(メインを完全にIPv6-Mostlyで行くのか、v4-onlyの構成で行くのか、今回はOpenRoamingなどがあったためログ取りも含めて話し合っていたので要件がなかなか固まりきらなかったです。。。)
 
 ---
 
@@ -125,13 +136,13 @@ agreed_posting_campaign_term: false
 
 ```mermaid
 flowchart LR
-    Upstream["上流 Transit / IX<br/>(集約ブロックのみ広告)<br/>202.13.71.0/24<br/>2001:d90::/32"]
+    Upstream["上流 Transit / IX<br/>202.13.71.0/24<br/>2001:d90::/32"]
     AWE["eps-rt-01 (Arista AWE-5510)<br/>AS17674<br/>VLAN 100: 10.100.0.1 / 2001:d90:100::1"]
     VyOS["eps-rt-02 (VyOS / mostly)<br/>AS65030 (Private AS: 650+VLAN ID)<br/>VLAN 100: 10.100.0.30 / 2001:d90:100::30"]
 
     Upstream <-->|eBGP| AWE
     AWE -->|"default (0.0.0.0/0, ::/0)"| VyOS
-    VyOS -->|"NAT64: 202.13.71.128/25, 64:ff9b::/96<br/>NAPT44: 202.13.71.32/27<br/>IPv6: 2001:d90:30::/48 + Loopback"| AWE
+    VyOS -->|"NAT64: 202.13.71.128/25<br/>NAPT44: 202.13.71.32/27<br/>IPv6: 2001:d90:30::/48 + Loopback"| AWE
 ```
 
 - **Private AS の採番ルール**：`650<VLAN ID>`（例：VLAN 30 担当の `eps-rt-02` は `AS65030`）
@@ -142,9 +153,7 @@ flowchart LR
 - **フィルタと集約**：AWE 側で受信プレフィックスを完全一致でフィルタしつつ、上流へは集約ブロック（`202.13.71.0/24`、`2001:d90::/32`）のみを広告し、`64:ff9b::/96` やループバック・Transit 経路は外に出さない
 
 VLAN や静的経路だけで全部を管理しようとすると、NAT プールやセグメントの変更が入るたびに複数機器の設定を整合性を保ちながら手直しする必要があり辛くなりますが、eBGP で経路・アドレスを動的にやり取りする形にしたことで見通しがグッと良くなりました。
-
-直前に個人で **DN42 に参加して自分の AS を立て、実際に BGP ピアリングを張っていた経験** がここでモロに活きました！
-座学だけでなく実際に手を動かして BGP の挙動を掴んでいたおかげで、ギリギリのタイミングでも焦りすぎずに設計・構築に落とし込めたのはめちゃくちゃ大きかったです。
+(ギリギリまでここも設計が固まらず 3rd NOC MTG で実験的な構成だけどやりたいと無理を言ってやらせてもらいましたww)
 
 HS ではそのまま機材の火入れを行い、BGP の経路交換・L2 の VLAN 疎通・Address Locking の挙動を一通り検証して、現場に持ち込める状態まで仕上げました。
 
@@ -154,12 +163,11 @@ HS ではそのまま機材の火入れを行い、BGP の経路交換・L2 の 
 
 11/24 は会場設営日（Day 0）。
 KFC Hall / Annex / 2nd の各フロアや 3F EPS 室へ機材を搬入し、L1 チーム・AP チームと連携しながら配線・養生・疎通確認を進めていきました。
+HS では JPNIC や HomeNOC などのトランジットとの peer が上がらず実はインターネットには出られていないという状況だったのですが、無事に Day 0 でインターネットとの疎通まで取れました！
 
 ![Day0 会場でのケーブル配線・養生作業](https://raw.githubusercontent.com/warpflow64/qiita/main/img/iwnoc2026/day0-cabling.jpg)
 
-<!-- TODO: 3F EPS 室の実機写真があれば img/iwnoc2026/ に追加して差し替えてください -->
-
-前回は「自分が設計していない構成」に対して現場でトラブル対応をしていたので、何か起きるたびに構成を追い直すのに必死でした。
+前回は「自分が設計していない構成」に対して現場でトラブル対応をしていたので、何か起きるたびに構成を追い直すのに~~必死でした~~お祭り状態でした。
 今回は **自分の手で設計して HS で検証までやり切った構成** だったので、「どの VLAN がどこを通って、BGP でどの経路が流れているか」が頭に入っている状態で現場に立てたのが全然違いました。
 
 この安心感は、設計段階からフル参加したからこそ得られたものだなと思います。
@@ -206,7 +214,7 @@ NOC 部屋には Zabbix Enterprise Appliance、SEIKO タイムサーバ（TS-256
 1. **事前設計・IP/VLAN 設計からフル参加できたこと**
    - 前回はすでに組まれた設定を触るところからのスタートでしたが、今回はゼロからの設計案作成・採番ルール整理・検証・設営・本番・撤収まで一気通貫でやり切れました。
 2. **BGP などのルーティングや L2 設計を自分の手で構築できたこと**
-   - VLAN や L2 セキュリティ（Address Locking 等）だけでなく、Transit VLAN 上の eBGP で NAT64/NAPT44 プールや IPv6 プレフィックスを動的に管理する構成まで実戦投入できたのは大きな自信になりました。DN42 など普段の個人検証の積み重ねがしっかり現場に活きたのも最高でした。
+   - VLAN や L2 セキュリティ（Address Locking 等）だけでなく、Transit VLAN 上の eBGP で NAT64/NAPT44 プールや IPv6 プレフィックスを動的に管理する構成まで実戦投入できたのは大きな自信になりました。
 
 ## 次回に向けた課題：設計を固めるタイミングと方針決定
 
@@ -233,3 +241,5 @@ NOC 部屋には Zabbix Enterprise Appliance、SEIKO タイムサーバ（TS-256
 改めて、一緒に戦ってくれた NOC チームの皆さん、運営・関係者の皆さん、本当にありがとうございました！
 
 次の NOC ではさらに一段上の設計力・推進力を持って挑めるように、引き続きネットワークの勉強と実験を続けていこうと思います！
+
+追記: なぜか写真フォルダが飲み会の思い出でいっぱいで2次会や3次会の写真で埋め尽くされていて記事を書くのがすごく大変でした・・・
