@@ -18,7 +18,7 @@ agreed_posting_campaign_term: false
 
 # はじめに
 
-先日、Internet Week 2026 の会場ネットワークを構築・運用する **IWNOC26** に、L2/L3・Backbone（論理）チームとして参加してきました！
+先日、[Internet Week 2026](https://internetweek.jp/2026/) の会場ネットワークを構築・運用する **IWNOC26** に、L2/L3・Backbone（論理）チームとして参加してきました！
 現地参加された皆さん、運営・NOC チームの皆さん、本当にお疲れ様でした！
 
 半年ほど前に人生初めての大規模 NOC として参加した [クラウドネイティブ会議のNOCでやらかしたけど勉強になった話(論理チーム)](https://qiita.com/items/6c6bfc3269a337cb8840) では、HotStage（HS）に合流した時点でほぼ設定が終わっていた状態からの参戦で、現場でいろいろやらかしつつもめちゃくちゃ勉強させてもらいました。
